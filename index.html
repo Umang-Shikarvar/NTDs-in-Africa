@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTDs in Africa: A Data-Driven Analysis</title>
+
+    <!-- Plotly CDN -->
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="progress-bar"></div>
+
+    <header class="site-header">
+        <span class="site-header__title">NTDs in Africa</span>
+        <nav>
+            <ul class="site-header__nav">
+                <li><a href="#trends">H1 Trends</a></li>
+                <li><a href="#gdp">H2&ndash;H3 GDP</a></li>
+                <li><a href="#drivers">H4 Drivers</a></li>
+                <li><a href="#drugs">H5 Drugs</a></li>
+                <li><a href="#burden">H6&ndash;H7 Burden</a></li>
+                <li><a href="#clusters">Clustering</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="top">
+        <p class="hero__eyebrow">WHO Surveillance Data &middot; 2000&ndash;2023</p>
+        <h1 class="hero__title">Neglected Tropical Diseases in Africa</h1>
+        <p class="hero__deck">
+            An analysis of Lymphatic Filariasis and Soil-Transmitted Helminthiasis eradication programs across 40 African countries, examining what drives treatment coverage and where progress has stalled.
+        </p>
+        <div class="hero__stats">
+            <div class="stat-chip">
+                <span class="stat-chip__number">40+</span>
+                <span class="stat-chip__label">African countries</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-chip__number">24</span>
+                <span class="stat-chip__label">Years of data</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-chip__number">2</span>
+                <span class="stat-chip__label">Diseases tracked</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-chip__number">7</span>
+                <span class="stat-chip__label">Hypotheses tested</span>
+            </div>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- Introduction -->
+        <section class="analysis-section" id="introduction">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-number">INTRO</span>
+                    <h2 class="section-title">Introduction and Context</h2>
+                </div>
+                <div class="two-col">
+                    <div>
+                        <p>Neglected Tropical Diseases affect the world's poorest populations and carry an outsized burden in sub-Saharan Africa. Two of the most prevalent are <strong>Lymphatic Filariasis (LF)</strong>, which causes permanent disfigurement and disability, and <strong>Soil-Transmitted Helminthiasis (STH)</strong>, which stunts growth and cognitive development in children.</p>
+                        <p>Both diseases are preventable and treatable through Mass Drug Administration (MDA) programs. Africa carries roughly 40% of the global LF burden, and a large share of the school-age children at risk of STH. With coordinated effort, elimination as a public health problem is achievable for both.</p>
+                        <p>This analysis draws on WHO surveillance data and World Bank socioeconomic indicators to test seven hypotheses about what drives national treatment coverage and whether programs are keeping pace with disease burden.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <p>The GDP distribution across LF and STH endemic countries in Africa is sharply right-skewed. Most countries cluster below $2,000 per capita. A handful of outliers sit substantially higher. This concentration of low-income countries shapes every analysis that follows: programs in this region operate under genuine resource constraints, and coverage outcomes must be interpreted in that context.</p>
+                        <p>Elimination is within reach. But it requires high national coverage sustained over multiple years, and the barriers are not purely economic.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- H1: Coverage Trends -->
+        <section class="analysis-section" id="trends">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-number">H1</span>
+                    <h2 class="section-title">Coverage Has Improved Consistently Over Time</h2>
+                </div>
+                <p class="finding-statement">National treatment coverage has grown for both diseases since 2000, reflecting the sustained scale-up of WHO-coordinated MDA programs.</p>
+
+                <p>The regression of year on national coverage yields a slope of <strong>+1.32 percentage points per year for LF</strong> (p &lt; 0.001) and <strong>+2.28 percentage points per year for STH</strong> (p &lt; 0.001). Both trends are statistically robust and hold even after accounting for the disruptions of 2020 and 2021.</p>
+                <p>The R&sup2; values are modest (0.06 for LF, 0.15 for STH), which means time alone explains only a fraction of the variance in coverage. Other contextual factors clearly matter. But the direction of the trend is consistent across both diseases and across the full time span of the data.</p>
+                <p>The choropleth map of LF burden shows the countries with the largest at-risk populations: Nigeria, the Democratic Republic of the Congo, Mozambique, and Tanzania. These are also the countries where the scale of delivery challenges is greatest.</p>
+
+                <div class="stat-row">
+                    <div class="stat-callout">
+                        <span class="stat-callout__number">+1.32</span>
+                        <span class="stat-callout__label">pp/year, LF coverage (p &lt; 0.001)</span>
+                    </div>
+                    <div class="stat-callout">
+                        <span class="stat-callout__number">+2.28</span>
+                        <span class="stat-callout__label">pp/year, STH coverage (p &lt; 0.001)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-wrap">
+                <div class="chart-container" id="chart_1"><span class="loader">Loading chart&hellip;</span></div>
+            </div>
+
+            <div class="chart-wrap">
+                <div class="chart-grid">
+                    <div class="chart-container medium" id="chart_2"><span class="loader">Loading chart&hellip;</span></div>
+                    <div class="chart-container medium" id="chart_3"><span class="loader">Loading chart&hellip;</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- H2: GDP vs Coverage -->
+        <section class="analysis-section" id="gdp">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-number">H2</span>
+                    <h2 class="section-title">Some Countries Outperform What Their GDP Would Predict</h2>
+                </div>
+                <p class="finding-statement">When coverage is regressed on GDP per capita, the residuals reveal that several low-income countries consistently exceed expectations while some wealthier countries fall short.</p>
+
+                <p>Fitting a simple OLS regression of national coverage on GDP produces a predicted coverage for each country-year observation. Countries with large positive residuals are outperforming their economic situation; those with large negative residuals are underperforming relative to peers at the same income level.</p>
+                <p><strong>Burkina Faso</strong> is the clearest overperformer for LF, achieving high coverage at GDP levels where most countries fall far short. <strong>Burundi</strong> shows a similar pattern for STH. By contrast, <strong>Angola</strong> and the <strong>Central African Republic</strong> consistently underperform, suggesting that economic resources have not translated into effective program delivery.</p>
+                <p>Governance quality, external aid effectiveness, and sustained political commitment appear to matter more than income alone in determining whether an MDA program reaches the people it targets.</p>
+
+                <div class="country-cards">
+                    <div class="country-card">
+                        <div class="country-card__name">Burkina Faso</div>
+                        <div class="country-card__detail">High LF coverage despite low GDP. Strong programmatic commitment and aid utilization.</div>
+                    </div>
+                    <div class="country-card">
+                        <div class="country-card__name">Burundi</div>
+                        <div class="country-card__detail">Outperforms for STH. Efficient school-based delivery and community health infrastructure.</div>
+                    </div>
+                    <div class="country-card gap">
+                        <div class="country-card__name">Angola</div>
+                        <div class="country-card__detail">Below-predicted coverage for LF. Economic capacity has not driven program performance.</div>
+                    </div>
+                    <div class="country-card gap">
+                        <div class="country-card__name">Central African Republic</div>
+                        <div class="country-card__detail">Persistent underperformance for both diseases. Governance and conflict are likely factors.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-wrap">
+                <div class="chart-grid">
+                    <div class="chart-container medium" id="chart_4"><span class="loader">Loading chart&hellip;</span></div>
+                    <div class="chart-container medium" id="chart_5"><span class="loader">Loading chart&hellip;</span></div>
+                </div>
+            </div>
+
+            <!-- H3: Lagged GDP -->
+            <div class="section-inner" style="margin-top: 3.5rem;">
+                <div class="section-header">
+                    <span class="section-number">H3</span>
+                    <h2 class="section-title">Rising GDP Predicts Lower Coverage the Following Year</h2>
+                </div>
+                <p class="finding-statement">Higher GDP and improved sanitation in one year are associated with lower national coverage the next. This is a signal of program success, not failure.</p>
+
+                <p>A lagged regression of coverage on prior-year GDP yields a coefficient of &minus;0.0026 (p = 0.003). The same negative relationship holds for lagged sanitation access. Countries that crossed disease elimination thresholds in prior years appropriately scaled back mass drug campaigns, which reduces coverage figures even as health outcomes improve.</p>
+                <p>The interactive chart below allows selection by country, making it possible to trace individual trajectories. The negative slope is consistent across most countries, particularly those where LF has been near-eliminated at the district level.</p>
+            </div>
+
+            <div class="chart-wrap narrow" style="margin-top: 1.5rem;">
+                <div class="chart-container" id="chart_6"><span class="loader">Loading chart&hellip;</span></div>
+            </div>
+        </section>
+
+        <!-- H4: Multi-factor Drivers -->
+        <section class="analysis-section" id="drivers">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-number">H4</span>
+                    <h2 class="section-title">Coverage Is Shaped by Multiple Socioeconomic Factors</h2>
+                </div>
+                <p class="finding-statement">A multivariable OLS model reveals that the key drivers differ between the two diseases, with urbanization critical for LF and sanitation infrastructure critical for STH.</p>
+
+                <p>For LF, the strongest positive predictor is urbanization rate (p = 0.001), followed by ODA received per capita (p = 0.005). Health expenditure per capita is not statistically significant for LF (p = 0.297). GDP carries a negative coefficient, consistent with the program-completion interpretation from H3.</p>
+                <p>For STH, sanitation access is the dominant positive predictor (p &lt; 0.001), and domestic health expenditure also reaches significance (p &lt; 0.001). This reflects how STH control depends heavily on improved infrastructure and school health systems rather than urban density alone.</p>
+                <p>ODA per capita is significant for both diseases (LF: p = 0.005; STH: p = 0.013), indicating that international aid is a consistent enabling factor regardless of which disease is being treated.</p>
+                <p>The parallel coordinates plots below visualize the relationship between all predictors and coverage simultaneously. Moving the coverage axis to the rightmost position makes it possible to follow high-coverage profiles back to their associated predictor values.</p>
+            </div>
+
+            <div class="chart-wrap">
+                <div class="chart-grid">
+                    <div class="chart-container" id="chart_7"><span class="loader">Loading chart&hellip;</span></div>
+                    <div class="chart-container" id="chart_8"><span class="loader">Loading chart&hellip;</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- H5: Drug Combinations -->
+        <section class="analysis-section" id="drugs">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-number">H5</span>
+                    <h2 class="section-title">Drug Combination Significantly Affects LF Coverage</h2>
+                </div>
+                <p class="finding-statement">A one-way ANOVA finds statistically significant differences in national coverage rates across MDA drug types (F = 3.764, p = 0.0011).</p>
+
+                <p>The Tukey HSD post-hoc test identifies the most meaningful contrast between programs using diethylcarbamazine combined with albendazole (DEC+ALB) and programs that have not yet started. Triple-drug regimens (IVM+DEC+ALB) show higher median coverage but also wider variance, reflecting that more ambitious programs carry more implementation uncertainty.</p>
+                <p>This result supports the hypothesis that treatment choice is not only a clinical decision. The combination used correlates with programmatic scale, funding access, and the national health infrastructure required to deliver multi-drug regimens safely.</p>
+
+                <div class="stat-row">
+                    <div class="stat-callout">
+                        <span class="stat-callout__number">3.764</span>
+                        <span class="stat-callout__label">F-statistic across drug types</span>
+                    </div>
+                    <div class="stat-callout">
+                        <span class="stat-callout__number">0.0011</span>
+                        <span class="stat-callout__label">p-value (ANOVA)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-wrap narrow">
+                <div class="chart-container" id="chart_9"><span class="loader">Loading chart&hellip;</span></div>
+            </div>
+        </section>
+
+        <!-- H6 + H7: Scale and Burden -->
+        <section class="analysis-section" id="burden">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-number">H6</span>
+                    <h2 class="section-title">Programme Scale and Burden Responsiveness</h2>
+                </div>
+                <p class="finding-statement">Treatment delivery tracks population need closely for LF but lags more for STH, particularly for pre-school-age children outside school-based delivery systems.</p>
+
+                <p><strong>H6: Scale and Coverage.</strong> The correlation between number of people treated and programme coverage percentage is positive but modest (r = 0.28, R&sup2; = 0.078). At low treatment volumes, coverage percentages vary widely. At high volumes, programmes tend to cluster between 75 and 85 percent. STH shows a more stable relationship across scales, consistent with the standardized school-based delivery model used for that disease.</p>
+                <p>This result highlights that absolute treatment numbers and coverage percentage measure different things. A programme can treat many people while still reaching only a small fraction of the eligible population, particularly in high-burden, low-density settings.</p>
+
+                <div class="section-header" style="margin-top: 2.5rem;">
+                    <span class="section-number">H7</span>
+                    <h2 class="section-title">Treatment Is Burden-Responsive but Does Not Fully Close the Gap</h2>
+                </div>
+
+                <p>For LF, the correlation between population requiring preventive chemotherapy and number of people treated is r = 0.75 (p &lt; 0.001, R&sup2; = 0.578). The regression coefficient of 0.333 indicates that for every three people identified as needing treatment, approximately one receives it. Programs are prioritizing high-burden areas, but delivery reaches only a fraction of total need.</p>
+                <p>For STH, the relationship is weaker (r = 0.60, R&sup2; = 0.246), and the gap is larger for pre-school-age children. Children under five fall outside the school-based distribution system and require community-based outreach to reach. That outreach is less consistently funded and harder to scale.</p>
+
+                <div class="stat-row">
+                    <div class="stat-callout">
+                        <span class="stat-callout__number">r = 0.75</span>
+                        <span class="stat-callout__label">Need vs. treated, LF (p &lt; 0.001)</span>
+                    </div>
+                    <div class="stat-callout">
+                        <span class="stat-callout__number">r = 0.60</span>
+                        <span class="stat-callout__label">Need vs. treated, STH (p &lt; 0.001)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Country Clustering -->
+        <section class="analysis-section" id="clusters">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-number">NEW</span>
+                    <h2 class="section-title">Country Trajectory Clusters</h2>
+                </div>
+                <p class="finding-statement">K-means clustering on 20-year national coverage time series groups countries into three distinct program trajectories: strong improvers, stalled programs, and irregular coverage.</p>
+
+                <p>Rather than treating all countries as comparable observations in a regression, clustering allows the data to group countries by the shape of their coverage trajectory over time. Three clusters emerge from the LF data. The first group shows consistent year-on-year improvement, often from a low starting point. The second group reached a plateau after initial gains and has not advanced significantly in the past decade. The third group shows irregular or declining coverage, associated with conflict, leadership transitions, or interrupted donor funding.</p>
+                <p>This classification adds granularity that aggregate trend statistics obscure. A country in the third cluster and a country in the first may show similar average coverage over a 20-year period while having fundamentally different program trajectories. Identifying cluster membership can help prioritize where structural support is most needed.</p>
+            </div>
+
+            <div class="chart-wrap">
+                <div class="chart-container tall" id="chart_11"><span class="loader">Clustering chart coming soon&hellip;</span></div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="conclusion-section analysis-section" id="conclusion">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-number">CONCLUSION</span>
+                    <h2 class="section-title">What the Data Shows</h2>
+                </div>
+
+                <p>Africa's NTD eradication programs have made real and measurable progress since 2000. Coverage trends are positive for both LF and STH. Treatment delivery is broadly responsive to population need. The programs are scaling up.</p>
+
+                <p>The counterintuitive finding, that higher GDP predicts lower coverage, reflects program success rather than failure. Countries that cross elimination thresholds appropriately shift from mass campaigns to targeted surveillance. The negative correlation is a marker of transition, not decline.</p>
+
+                <p>Governance and aid effectiveness separate outperformers from underperformers more reliably than income does. Burkina Faso and Burundi demonstrate that strong programmatic commitment can offset resource constraints. Angola and the Central African Republic show the reverse. The critical variable is whether the delivery infrastructure exists and whether the political will to sustain it does too.</p>
+
+                <p>The gap between need and delivery remains substantial. For LF, programs reach roughly one in three people who require preventive chemotherapy. For STH pre-school-age children, the fraction is lower. Closing that gap will require investment not just in drugs but in the community health infrastructure that delivers them to people outside the reach of school-based systems. That is where the work remains.</p>
+
+                <p style="color: rgba(250,250,248,0.45); font-size: 0.875rem; margin-top: 2rem;">
+                    <strong style="color: rgba(250,250,248,0.6);">Limitations:</strong> WHO data quality varies across countries and years. Linear interpolation smooths real fluctuations. COVID-19 creates artificial dips in 2020&ndash;2021. ODA figures are broad country-level aggregates that do not isolate NTD-specific spending.
+                </p>
+            </div>
+        </section>
+
+        <!-- Balance Map -->
+        <section class="analysis-section" id="balance">
+            <div class="section-inner">
+                <div class="section-header">
+                    <span class="section-number">MAP</span>
+                    <h2 class="section-title">LF vs STH Coverage Balance by Country</h2>
+                </div>
+                <p class="finding-statement">The difference between LF and STH national coverage reveals where each country's program efforts are concentrated and where imbalances remain.</p>
+
+                <p>Blue shading indicates countries where LF coverage exceeds STH coverage. Red shading indicates the reverse. A near-zero delta suggests balanced treatment across both diseases. Strong disparities may reflect disease-specific funding streams, different delivery mechanisms, or data quality differences between the two surveillance systems.</p>
+                <p>Nigeria, the Democratic Republic of the Congo, Mozambique, and Tanzania consistently show large LF-focused differentials, corresponding to their status as the highest-burden LF countries on the continent. Countries with strong school health systems tend toward balanced or STH-favored differentials.</p>
+            </div>
+
+            <div class="chart-wrap">
+                <div class="chart-container tall" id="chart_10"><span class="loader">Loading chart&hellip;</span></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p style="font-size: 0.95rem; color: var(--text-primary); font-family: 'DM Serif Display', serif; margin-bottom: 0.75rem;">
+            Umang Shikarvar &nbsp;&middot;&nbsp; Romit Mohane &nbsp;&middot;&nbsp; Soham Gaonkar &nbsp;&middot;&nbsp; Shreyans Jain
+        </p>
+        <p>Disease data sourced from the World Health Organization (WHO) Global NTD Database.</p>
+        <p>Socioeconomic indicators sourced from the World Bank Open Data platform.</p>
+        <p style="margin-top: 0.75rem;">Built with Python, Plotly, and vanilla HTML/CSS/JS.</p>
+    </footer>
+
+    <script src="assets/charts.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
