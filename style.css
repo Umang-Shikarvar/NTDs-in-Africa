@@ -428,14 +428,7 @@ body {
     font-family: 'DM Serif Display', serif;
     font-size: 1.15rem;
     color: var(--text-primary);
-    margin-bottom: 0.35rem;
-}
-
-.team-member__role {
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    margin-bottom: 0;
 }
 
 /* ===== Responsive ===== */
